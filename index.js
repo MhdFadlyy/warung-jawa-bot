@@ -11,25 +11,11 @@ const client = new Client({
 
 const VOICE_CHANNEL_PREFIX = "Warung Jawa";
 
-const joinMessages = (member) => [
-  `👋 ${member} baru aja masuk ke **Warung Jawa**! Hadir dong~`,
-  `🎉 Eh, ${member} udah ada di **Warung Jawa**! Gaskeun!`,
-  `☕ ${member} join **Warung Jawa**! Siap warung-an nih!`,
-  `🔔 ${member} masuk **Warung Jawa**! Langsung gas yuk!`,
-  `👀 Ada ${member} di **Warung Jawa**! Jangan malu-malu, join dong!`,
-];
+const joinMessage = (member) =>
+  `Welcome to Warung Jawa ${member}, kami akan melayani, meskipun permintaannya aneh aneh!`;
 
-const leaveMessages = (member) => [
-  `👋 **${member.displayName}** cabut dari **Warung Jawa**. Sampai jumpa!`,
-  `🚪 **${member.displayName}** udah keluar dari **Warung Jawa**. See you!`,
-  `😢 **${member.displayName}** ninggalin **Warung Jawa**. Bye bye~`,
-  `💨 **${member.displayName}** pergi dari **Warung Jawa**. Jangan lupa balik ya!`,
-  `🌙 **${member.displayName}** left **Warung Jawa**. Hati-hati di jalan!`,
-];
-
-function getRandom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
+const leaveMessage = (member) =>
+  `Terimakasih sudah mampir **${member.displayName}**, ditunggu kedatangannya kembali!`;
 
 function isWarungJawaChannel(channelName) {
   return channelName?.toUpperCase().startsWith(VOICE_CHANNEL_PREFIX.toUpperCase());
@@ -51,8 +37,7 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
   if (newChannel && isWarungJawaChannel(newChannel.name)) {
     if (oldChannel && isWarungJawaChannel(oldChannel.name)) return;
 
-    const msg = getRandom(joinMessages(member));
-    await newChannel.send(msg).catch(console.error);
+    await newChannel.send(joinMessage(member)).catch(console.error);
     console.log(`📥 ${member.displayName} joined ${newChannel.name}`);
   }
 
@@ -60,8 +45,7 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
   else if (oldChannel && isWarungJawaChannel(oldChannel.name)) {
     if (newChannel && isWarungJawaChannel(newChannel.name)) return;
 
-    const msg = getRandom(leaveMessages(member));
-    await oldChannel.send(msg).catch(console.error);
+    await oldChannel.send(leaveMessage(member)).catch(console.error);
     console.log(`📤 ${member.displayName} left ${oldChannel.name}`);
   }
 });
