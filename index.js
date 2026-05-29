@@ -10,6 +10,7 @@ const client = new Client({
 });
 
 const VOICE_CHANNEL_PREFIX = "Warung Jawa";
+const DELETE_AFTER_MS = 5 * 60 * 1000; // 5 minutes
 
 const joinMessage = (member) =>
   `Welcome to Warung Jawa ${member}, kami akan melayani, meskipun permintaannya aneh aneh!`;
@@ -19,6 +20,11 @@ const leaveMessage = (member) =>
 
 function isWarungJawaChannel(channelName) {
   return channelName?.toUpperCase().startsWith(VOICE_CHANNEL_PREFIX.toUpperCase());
+}
+
+async function sendAndDelete(channel, text) {
+  const msg = await channel.send(text).catch(console.error);
+  if (msg) setTimeout(() => msg.delete().catch(console.error), DELETE_AFTER_MS);
 }
 
 client.once("ready", () => {
@@ -37,7 +43,7 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
   if (newChannel && isWarungJawaChannel(newChannel.name)) {
     if (oldChannel && isWarungJawaChannel(oldChannel.name)) return;
 
-    await newChannel.send(joinMessage(member)).catch(console.error);
+    await sendAndDelete(newChannel, joinMessage(member));
     console.log(`📥 ${member.displayName} joined ${newChannel.name}`);
   }
 
@@ -45,7 +51,7 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
   else if (oldChannel && isWarungJawaChannel(oldChannel.name)) {
     if (newChannel && isWarungJawaChannel(newChannel.name)) return;
 
-    await oldChannel.send(leaveMessage(member)).catch(console.error);
+    await sendAndDelete(oldChannel, leaveMessage(member));
     console.log(`📤 ${member.displayName} left ${oldChannel.name}`);
   }
 });
