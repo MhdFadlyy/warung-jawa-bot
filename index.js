@@ -13,7 +13,7 @@ const VOICE_CHANNEL_PREFIX = "Warung Jawa";
 const DELETE_AFTER_MS = 5 * 60 * 1000; // 5 minutes
 
 const joinMessage = (member) =>
-  `Welcome to Warung Jawa ${member}, kami akan melayani, meskipun permintaannya aneh aneh!`;
+  `Welcome to Warung Jawa ${member}, kami akan melayani, meskipun permintaannya aneh aneh! req lagu di <#1469024307488227339> ya maniezz!`;
 
 const leaveMessage = (member) =>
   `Terimakasih sudah mampir **${member.displayName}**, ditunggu kedatangannya kembali!`;
@@ -39,7 +39,6 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
   const oldChannel = oldState.channel;
   const newChannel = newState.channel;
 
-  // Joined a Warung Jawa voice channel
   if (newChannel && isWarungJawaChannel(newChannel.name)) {
     if (oldChannel && isWarungJawaChannel(oldChannel.name)) return;
 
@@ -47,7 +46,6 @@ client.on("voiceStateUpdate", async (oldState, newState) => {
     console.log(`📥 ${member.displayName} joined ${newChannel.name}`);
   }
 
-  // Left a Warung Jawa voice channel
   else if (oldChannel && isWarungJawaChannel(oldChannel.name)) {
     if (newChannel && isWarungJawaChannel(newChannel.name)) return;
 
